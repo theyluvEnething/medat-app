@@ -17,7 +17,7 @@ const recallImages = import.meta.glob<{ default: string }>(
 )
 
 const solutionImages = import.meta.glob<{ default: string }>(
-  '../assets/solutions/*.png',
+  '../../../../../data/output/figuren/solutions/*.png',
   { eager: true },
 )
 
