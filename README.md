@@ -107,7 +107,7 @@ medat-app/
 │           ├── App.tsx           # Route definitions
 │           ├── types.ts          # SectionKey, Question, SessionRecord, etc.
 │           ├── index.css         # Tailwind v4 + custom animations
-│           ├── assets/           # questions.json + figuren/ausweise/solutions PNGs
+│           ├── assets/           # questions.json (not imported; the app reads data/output/)
 │           ├── components/
 │           │   ├── QuizCard.tsx       # Busuu-style question card
 │           │   ├── ProgressTracker.tsx # Green/red/gray square row
@@ -180,10 +180,10 @@ medat-app/
 | Figuren | 255 | 17 | 15 |
 | Ausweise Merken (memorize) | 320 | 40 | 8 |
 | Wortflüssigkeit | 1,650 | 110 | 15 |
-| Zahlenfolgen | 70 | 7 | 10 |
+| Zahlenfolgen | 1,070 | 107 | 10 |
 | Ausweise Merken (recall) | 1,000 | 40 | 25 |
-| Implikationen | 70 | 7 | 10 |
-| **Total** | **3,365** | | |
+| Implikationen | 1,070 | 107 | 10 |
+| **Total** | **5,365** | | |
 
 ## Web deployment
 

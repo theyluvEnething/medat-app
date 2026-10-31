@@ -121,15 +121,15 @@ The test runs 6 sequential sections (or a single selected one). State machine pe
 ### QuizCard rendering by section
 
 `QuizCard.tsx` renders differently per section:
-- **figuren**: Image from `assets/figuren/{id}.png` via `import.meta.glob`
-- **ausweise_memorize**: Image from `assets/ausweise/{image}.png` + field text. No answer buttons.
+- **figuren**: Image from `data/output/figuren/{id}_question.png` via `import.meta.glob`
+- **ausweise_memorize**: Image from `data/output/ausweise/cards/` + field text. No answer buttons.
 - **All others**: Large text content + A–E full-width 3D buttons
 
 Design: Bright blue (`bg-blue-600`) background, lighter content card, 3D buttons (`border-b-4`), orange "Weiter" button, progress square row at bottom.
 
 ### Image handling
 
-Images in `app/src/renderer/src/assets/<section>/` loaded via Vite's `import.meta.glob` with `{ eager: true }`. Used in QuizCard.tsx for figuren, ausweise, and solution images.
+Images in `data/output/` (`figuren/`, `figuren/solutions/`, `ausweise/cards/`, `ausweise/recall/`) loaded via Vite's `import.meta.glob` with `{ eager: true }`. Used in QuizCard.tsx for figuren, ausweise, and solution images.
 
 ### Persistence
 
