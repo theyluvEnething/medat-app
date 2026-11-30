@@ -47,15 +47,15 @@ uv run ruff format .         # format
 uv run ty check              # type-check
 
 uv run medat-parse --input input/ --output output/
-uv run medat-convert --input output --output ../app/src/renderer/src/assets/questions.json
-uv run medat-merge --input output/ --output merged/
+uv run medat-convert --input output --output output/questions.json
+uv run medat-merge --input input/ --output output/
 ```
 
 ## Architecture
 
 ### Routing
 
-React Router v7 (`HashRouter`) with 7 routes:
+React Router v7 (`HashRouter`), routes in `App.tsx`:
 
 ```
 / → /login or /home          (redirect based on auth)
@@ -89,7 +89,7 @@ App
 ├── Session           # Quiz orchestrator (intro → active → section-done)
 │   ├── Timer         # Progress bar + M:SS countdown
 │   ├── HintBanner    # "Notizen VERBOTEN" for figuren + ausweise_memorize
-│   └── QuizCard      # Busuu-style (blue bg, 3D buttons, progress squares)
+│   └── QuizCard      # Question card, A–E answers, solution view
 │       └── ProgressTracker  # Green/red/gray square row at bottom
 ├── Results           # Score card, per-section bars, wrong answers list
 ├── Settings          # Colored section cards, −/+ set selector, danger zone
@@ -111,7 +111,7 @@ The test runs 6 sequential sections (or a single selected one). State machine pe
 
 ### Question selection (set-based)
 
-`Session.tsx:selectQuestions()` — same algorithm as the old Test.tsx:
+`Session.tsx:selectQuestions()`:
 1. Read pool segment `[setIndex * count .. (setIndex + 1) * count]`
 2. Filter out questions whose IDs are in `progress.completed`
 3. If empty → advance `currentSetIndex` (wrap to 0 if past end)
@@ -124,8 +124,6 @@ The test runs 6 sequential sections (or a single selected one). State machine pe
 - **figuren**: Image from `data/output/figuren/{id}_question.png` via `import.meta.glob`
 - **ausweise_memorize**: Image from `data/output/ausweise/cards/` + field text. No answer buttons.
 - **All others**: Large text content + A–E full-width 3D buttons
-
-Design: Bright blue (`bg-blue-600`) background, lighter content card, 3D buttons (`border-b-4`), orange "Weiter" button, progress square row at bottom.
 
 ### Image handling
 
@@ -148,6 +146,8 @@ Supabase project: `twjqntyxvpkwbxbyaxzb` (us-east-1). Table: `leaderboard` (id U
 The renderer source in `app/src/renderer/src/` is shared between both targets:
 - **Electron**: Built by `electron-vite` (main/preload/renderer)
 - **Web**: Built by standalone Vite in `web/`, imports via `@app` alias pointing to `../app/src/renderer/src/`
+
+Both builds alias `@data` to `../data` (Vite configs + tsconfig `paths`), so `questions.json` and question images are read from `data/output/` in place.
 
 CSS: `web/src/index.css` uses `@source "../../app/src/renderer/src/**/*.{ts,tsx}"` so Tailwind v4 scans the app source tree. Animations (`pulse-warn`, `fade-in`, `breathe`, `slide-up`) defined in both CSS files.
 
@@ -188,17 +188,9 @@ Parser scripts in `data/src/medat_parser/` extract questions from PDFs into flat
 
 1. Place PDFs in `data/input/<section>/`
 2. Parse: `uv run medat-parse --input input/ --output output/`
-3. Convert: `uv run medat-convert --input output --output ../app/src/renderer/src/assets/questions.json`
-4. Copy images (strip `_question` suffix):
+3. Convert: `uv run medat-convert --input output --output output/questions.json`
+4. Copy solution images:
    ```bash
-   for f in data/output/figuren/*_question.png; do
-       base=$(basename "$f" _question.png)
-       cp "$f" "app/src/renderer/src/assets/figuren/${base}.png"
-   done
-   for f in data/output/ausweise/cards/*_question.png; do
-       base=$(basename "$f" _question.png)
-       cp "$f" "app/src/renderer/src/assets/ausweise/${base}.png"
-   done
    cp data/output/figuren/solutions/*.png app/src/renderer/src/assets/solutions/
    ```
 5. Rebuild: `cd app && npm run dev`
@@ -219,15 +211,7 @@ Parser scripts in `data/src/medat_parser/` extract questions from PDFs into flat
 
 ```bash
 cd data
-uv run medat-convert --input output --output ../app/src/renderer/src/assets/questions.json
-for f in output/figuren/*_question.png; do
-    base=$(basename "$f" _question.png)
-    cp "$f" "../app/src/renderer/src/assets/figuren/${base}.png"
-done
-for f in output/ausweise/cards/*_question.png; do
-    base=$(basename "$f" _question.png)
-    cp "$f" "../app/src/renderer/src/assets/ausweise/${base}.png"
-done
+uv run medat-convert --input output --output output/questions.json
 cp output/figuren/solutions/*.png ../app/src/renderer/src/assets/solutions/
 ```
 
