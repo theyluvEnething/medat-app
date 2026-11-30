@@ -189,11 +189,7 @@ Parser scripts in `data/src/medat_parser/` extract questions from PDFs into flat
 1. Place PDFs in `data/input/<section>/`
 2. Parse: `uv run medat-parse --input input/ --output output/`
 3. Convert: `uv run medat-convert --input output --output output/questions.json`
-4. Copy solution images:
-   ```bash
-   cp data/output/figuren/solutions/*.png app/src/renderer/src/assets/solutions/
-   ```
-5. Rebuild: `cd app && npm run dev`
+4. Rebuild: `cd app && npm run dev`. The app reads questions and images straight from `data/output/`.
 
 ## Key design decisions
 
@@ -212,7 +208,6 @@ Parser scripts in `data/src/medat_parser/` extract questions from PDFs into flat
 ```bash
 cd data
 uv run medat-convert --input output --output output/questions.json
-cp output/figuren/solutions/*.png ../app/src/renderer/src/assets/solutions/
 ```
 
 ### Web deployment
