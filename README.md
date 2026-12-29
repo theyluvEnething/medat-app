@@ -163,15 +163,8 @@ medat-app/
 
 1. Place PDFs in `data/input/<section>/`
 2. Parse: `cd data && uv run medat-parse --input input/ --output output/`
-3. Convert: `uv run medat-convert --input output --output ../app/src/renderer/src/assets/questions.json`
-4. Copy images (strip `_question` suffix for app compat):
-   ```bash
-   for f in data/output/figuren/*_question.png; do
-       base=$(basename "$f" _question.png)
-       cp "$f" "app/src/renderer/src/assets/figuren/${base}.png"
-   done
-   ```
-5. Rebuild: `cd app && npm run dev`
+3. Convert: `uv run medat-convert --input output --output output/questions.json`
+4. Rebuild: `cd app && npm run dev`. The app reads questions and images straight from `data/output/`.
 
 ### Current question counts
 
